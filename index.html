@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout Grocery Budget Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Scout Campout Grocery Planner</h1>
+        
+        <!-- Budget Setup -->
+        <section class="budget-setup">
+            <h2>Set Your Budget</h2>
+            <label>Number of Scouts: <input type="number" id="scoutCount" min="1" value="10"></label>
+            <label>Budget per Scout per Meal ($): <input type="number" id="budgetPerScout" min="0" step="0.01" value="10"></label>
+            <label>Number of Meals: <input type="number" id="mealCount" min="1" value="3"></label>
+            <button onclick="calculateTotalBudget()">Calculate Total Budget</button>
+            <div id="totalBudgetDisplay">$0.00</div>
+        </section>
+
+        <!-- Plan Ingredients -->
+        <section class="plan-ingredients">
+            <h2>Plan Your Ingredients</h2>
+            <label>Ingredient Name: <input type="text" id="plannedName"></label>
+            <button onclick="addPlannedItem()">Add Planned Ingredient</button>
+            <ul id="plannedList"></ul>
+        </section>
+
+        <!-- Budget Tracker -->
+        <section class="budget-tracker">
+            <h2>Budget Tracker (Based on Purchases)</h2>
+            <div id="remainingBudget">$0.00 Remaining</div>
+            <ul id="purchasedList"></ul>
+            <div id="totalSpent">$0.00 Spent</div>
+            <button onclick="clearAll()">Clear Everything</button>
+            <button onclick="exportList()">Export Shopping Summary (CSV)</button>
+        </section>
+    </div>
+
+    <!-- Modal for Updating Purchases -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">Update Purchase</h3>
+            <label>Cost per Unit ($): <input type="number" id="costPerUnit" min="0" step="0.01"></label>
+            <label>Quantity Bought: <input type="number" id="qtyBought" min="0" value="1"> <span id="unitDisplay"></span></label>
+            
+            <button onclick="savePurchase()">Save Purchase</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
